@@ -169,7 +169,7 @@ def _solve_one(rows, cols, grid):
         # Open cells with >=3 open neighbours: an opposite pair plus one more.
         junctions = (((left & right) & (up | down))
                      | ((up & down) & (left | right))) & open_mask
-        if junctions.bit_count() * 20 < open_mask.bit_count() * 3:
+        if not junctions or junctions.bit_count() * 20 < open_mask.bit_count() * 3:
             return _cell_bfs(rows, cols, grid)
     return _bit_bfs(cols, grid, open_mask)
 
